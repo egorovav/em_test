@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: bank-rest-api
+  
+  datasource:
+    url: jdbc:postgresql://postgres:5432/bankdb
+    username: bankuser
+    password: bankpass
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  liquibase:
+    change-log: classpath:db/migration/db.changelog-master.xml
+    enabled: true
+
+jwt:
+  secret: mySecretKeyForJWTTokenGeneration123456789
+  expiration: 86400
+
+app:
+  encryption:
+    key: mySecretEncryptionKey123456
+
+logging:
+  level:
+    com.example.bankcards: INFO
+    org.springframework.security: WARN

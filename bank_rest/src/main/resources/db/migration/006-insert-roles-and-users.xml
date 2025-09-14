@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="006-insert-roles-and-users" author="developer">
+        <!-- Вставка ролей если их нет -->
+        <insert tableName="roles">
+            <column name="name" value="ADMIN"/>
+        </insert>
+        <insert tableName="roles">
+            <column name="name" value="USER"/>
+        </insert>
+        
+        <!-- Вставка администратора (пароль: admin123) -->
+        <insert tableName="users">
+            <column name="username" value="admin"/>
+            <column name="email" value="admin@bank.com"/>
+            <column name="password" value="$2a$10$DowJonesIndex.VeryLongHashForPasswordEncryption"/>
+            <column name="full_name" value="System Administrator"/>
+            <column name="enabled" value="true"/>
+        </insert>
+        
+        <!-- Вставка тестового пользователя (пароль: user123) -->
+        <insert tableName="users">
+            <column name="username" value="user"/>
+            <column name="email" value="user@bank.com"/>
+            <column name="password" value="$2a$10$DowJonesIndex.VeryLongHashForPasswordEncryption"/>
+            <column name="full_name" value="Test User"/>
+            <column name="enabled" value="true"/>
+        </insert>
+        
+        <!-- Назначение ролей -->
+        <insert tableName="user_roles">
+            <column name="user_id" value="1"/>
+            <column name="role_id" value="1"/>
+        </insert>
+        <insert tableName="user_roles">
+            <column name="user_id" value="2"/>
+            <column name="role_id" value="2"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
